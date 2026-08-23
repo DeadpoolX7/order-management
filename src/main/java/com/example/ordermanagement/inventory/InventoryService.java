@@ -91,4 +91,13 @@ public class InventoryService {
 
         inventoryRepository.delete(inventory);
     }
+    
+    @Transactional(readOnly = true)
+    public int getAvailableQuantity(Long productId) {
+
+        Inventory inventory = findByProductId(productId);
+
+        return inventory.getQuantity() -
+                inventory.getReservedQuantity();
+    }
 }

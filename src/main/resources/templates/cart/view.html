@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Your Cart</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 14px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        input {
+            width: 70px;
+            padding: 7px;
+        }
+
+        button,
+        a {
+            padding: 7px 12px;
+            cursor: pointer;
+        }
+
+        .error {
+            padding: 12px;
+            margin-bottom: 20px;
+            color: #a00;
+            background: #ffe5e5;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 50px;
+        }
+
+        .total {
+            margin-top: 25px;
+            text-align: right;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="header">
+
+    <h1>Your Cart</h1>
+
+    <a href="/products">
+        Continue Shopping
+    </a>
+
+</div>
+
+<div class="error"
+     th:if="${cartError}"
+     th:text="${cartError}">
+</div>
+
+<div class="error"
+     th:if="${param.error}"
+     th:text="${param.error}">
+</div>
+
+<div th:if="${cart.items.isEmpty()}"
+     class="empty">
+
+    <h2>Your cart is empty</h2>
+
+    <p>
+        Browse products and add something to your cart.
+    </p>
+
+    <a href="/products">
+        Browse Products
+    </a>
+
+</div>
+
+<table th:unless="${cart.items.isEmpty()}">
+
+    <thead>
+
+    <tr>
+        <th>Product</th>
+        <th>SKU</th>
+        <th>Price</th>
+        <th>Quantity</th>
+        <th>Subtotal</th>
+        <th>Action</th>
+    </tr>
+
+    </thead>
+
+    <tbody>
+
+    <tr th:each="item : ${cart.items}">
+
+        <td th:text="${item.product.name}">
+            Product
+        </td>
+
+        <td th:text="${item.product.sku}">
+            SKU
+        </td>
+
+        <td th:text="${item.product.price}">
+            0.00
+        </td>
+
+        <td>
+
+            <form th:action="@{/cart/items/{productId}(productId=${item.product.id})}"
+                  method="post">
+
+                <input
+                        type="number"
+                        name="quantity"
+                        min="1"
+                        th:value="${item.quantity}"
+                        required
+                >
+
+                <button type="submit">
+                    Update
+                </button>
+
+            </form>
+
+        </td>
+
+        <td th:text="${item.subtotal}">
+            0.00
+        </td>
+
+        <td>
+
+            <form th:action="@{/cart/items/{productId}/remove(productId=${item.product.id})}"
+                  method="post">
+
+                <button type="submit">
+                    Remove
+                </button>
+
+            </form>
+
+        </td>
+
+    </tr>
+
+    </tbody>
+
+    <tfoot>
+    <tr>
+        <td colspan="4" style="text-align: right; font-weight: bold;">Total:</td>
+        <td colspan="2" style="font-weight: bold;" th:text="${cart.total}">0.00</td>
+    </tr>
+    </tfoot>
+
+</table>
+
+</body>
+
+</html>
