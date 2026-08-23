@@ -48,6 +48,10 @@ public class SecurityConfig {
             "/products"
     ).hasAnyRole("USER", "ADMIN")
 
+    .requestMatchers(
+            "/cart/**"
+    ).hasAnyRole("USER", "ADMIN")
+
     // Administrative product operations
     .requestMatchers(
             "/products/new",

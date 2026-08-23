@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"
-      xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 
 <head>
     <meta charset="UTF-8">
@@ -60,71 +59,87 @@
 
 <body>
 
-<div class="header">
-    <h1>Products</h1>
+    <div class="header">
+        <h1>Products</h1>
 
-    <a href="/products/new">
-        Add Product
-    </a>
-</div>
+        <a href="/products/new">
+            Add Product
+        </a>
 
-<table th:if="${!products.isEmpty()}">
+        <a href="/cart" sec:authorize="hasRole('ROLE_USER')" th:if="${!products.isEmpty()}">
+            View Cart
+        </a>
+    </div>
 
-    <thead>
-    <tr>
-        <th>ID</th>
-        <th>Name</th>
-        <th>SKU</th>
-        <th>Category</th>
-        <th>Price</th>
-        <th>Actions</th>
-    </tr>
-    </thead>
+    <table th:if="${!products.isEmpty()}">
 
-    <tbody>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>SKU</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
 
-    <tr th:each="product : ${products}">
+        <tbody>
 
-        <td th:text="${product.id}"></td>
+            <tr th:each="product : ${products}">
 
-        <td th:text="${product.name}"></td>
+                <td th:text="${product.id}"></td>
 
-        <td th:text="${product.sku}"></td>
+                <td th:text="${product.name}"></td>
 
-        <td th:text="${product.category}"></td>
+                <td th:text="${product.sku}"></td>
 
-        <td th:text="${product.price}"></td>
+                <td th:text="${product.category}"></td>
 
-        <td class="actions">
+                <td th:text="${product.price}"></td>
 
-            <a th:href="@{/products/{id}/edit(id=${product.id})}">
-                Edit
-            </a>
+                <td class="actions">
 
-            <form th:action="@{/products/{id}/delete(id=${product.id})}"
-                  method="post">
+                    <a th:href="@{/products/{id}/edit(id=${product.id})}">
+                        Edit
+                    </a>
 
-                <button type="submit">
-                    Delete
-                </button>
+                    <form th:action="@{/products/{id}/delete(id=${product.id})}" method="post">
 
-            </form>
+                        <button type="submit">
+                            Delete
+                        </button>
 
-        </td>
+                    </form>
 
-    </tr>
+                    <form th:action="@{/cart/items}" method="post">
 
-    </tbody>
+                        <input type="hidden" name="productId" th:value="${product.id}">
 
-</table>
+                        <input type="hidden" name="quantity" value="1">
 
-<div class="empty" th:if="${products.isEmpty()}">
-    <p>No products found.</p>
+                        <button type="submit">
+                            Add to Cart
+                        </button>
 
-    <a href="/products/new">
-        Create your first product
-    </a>
-</div>
+                    </form>
+
+                </td>
+
+            </tr>
+
+        </tbody>
+
+    </table>
+
+    <div class="empty" th:if="${products.isEmpty()}">
+        <p>No products found.</p>
+
+        <a href="/products/new">
+            Create your first product
+        </a>
+    </div>
 
 </body>
+
 </html>
